@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorio de usuarios - CRUD API REST</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Directorio de usuarios</h1>
+    <p>Gestión CRUD mediante API REST pública (JSONPlaceholder).</p>
+  </header>
+
+  <main>
+    <!-- Mensajes de feedback (éxito / error) -->
+    <div id="mensajeEstado" class="mensaje oculto" role="status" aria-live="polite"></div>
+
+    <!-- Formulario para CREATE (POST) y UPDATE (PUT) -->
+    <section class="panel-formulario">
+      <h2 id="tituloFormulario">Registrar nuevo usuario</h2>
+      <form id="formUsuario">
+        <input type="hidden" id="usuarioIdEditar">
+
+        <div class="grid-campos">
+          <input type="text" id="nombre" placeholder="Nombre completo *" required>
+          <input type="text" id="username" placeholder="Nombre de usuario *" required>
+          <input type="email" id="email" placeholder="Correo electrónico *" required>
+          <input type="text" id="telefono" placeholder="Teléfono *" required>
+          <input type="text" id="ciudad" placeholder="Ciudad *" required>
+          <input type="text" id="website" placeholder="Sitio web (ej. ejemplo.com)">
+        </div>
+
+        <div class="acciones-form">
+          <button type="submit" id="btnGuardar" class="btn-primario">Guardar usuario</button>
+          <button type="button" id="btnCancelarEdicion" class="btn-secundario oculto">Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Controles de consulta (READ) -->
+    <section class="controles">
+      <button id="btnCargar" type="button">Cargar usuarios</button>
+      <button id="btnLimpiar" type="button">Limpiar resultados</button>
+
+      <div class="busqueda">
+        <input type="number" id="idUsuario" placeholder="Ingrese ID (1-10)" min="1">
+        <button id="btnBuscar" type="button">Buscar</button>
+      </div>
+    </section>
+
+    <p id="totalUsuarios"></p>
+    <section id="usuarios" aria-live="polite"></section>
+  </main>
+</body>
+</html>
