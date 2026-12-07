@@ -45,10 +45,10 @@ EXPOSE 80
 ```
 
 ### 1. Construir la imagen Docker
-Ubícate en la carpeta raíz donde se encuentra el `Dockerfile` (`api-crud/`) y ejecuta:
+Ubícate en la carpeta raíz donde se encuentra el `Dockerfile` y ejecuta:
 
 ```bash
-docker build -t tu_usuario_dockerhub/crud-api-luis-calderon:latest .
+docker build -t lacalderon7/crud-api-luis-calderon .
 ```
 
 ### 2. Iniciar sesión y subir la imagen a Docker Hub
@@ -56,18 +56,18 @@ Inicia sesión con tu cuenta de Docker Hub desde la terminal y sube la imagen ge
 
 ```bash
 docker login
-docker push tu_usuario_dockerhub/crud-api-luis-calderon:latest
+docker push lacalderon7/crud-api-luis-calderon
 ```
 
 ### 3. Descargar la imagen desde Docker Hub y ejecutar el contenedor
 Para descargar la imagen en cualquier equipo y levantar la aplicación en el puerto `8080`:
-
+Link para descargar la imagen: **https://hub.docker.com/r/lacalderon7/crud-api-luis-calderon**
 ```bash
 # Descargar la imagen
-docker pull tu_usuario_dockerhub/crud-api-luis-calderon:latest
+docker pull lacalderon7/crud-api-luis-calderon
 
 # Ejecutar el contenedor en segundo plano
-docker run -d -p 8080:80 tu_usuario_dockerhub/crud-api-luis-calderon:latest
+docker run -d -p 8080:80 lacalderon7/crud-api-luis-calderon
 ```
 
 Una vez iniciado el contenedor, abre tu navegador en: **`http://localhost:8080`**
